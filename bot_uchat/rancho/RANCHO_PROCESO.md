@@ -37,6 +37,21 @@ cuentas OK · Telegram OK · comprobante = escala y se calla. Ningún aviso a la
 Corregido tras pruebas: a cliente de afuera no se le ofrecen cuentas (Western Union vía encargada); fuera
 "¿Te ayudo con algo más?".
 
+## Candado contra respuestas dobles (28-nov-2026)
+Causa real de los dobles (no era ElevenLabs): si el cliente escribe mientras Victor está respondiendo, UChat arranca
+una segunda corrida del agente que repite la misma respuesta e ignora el mensaje nuevo (reproducido en chat web).
+Arreglo en UChat (publicado):
+- Main Flow → "Filtro tags (OR)": grupo nuevo `victor_ocupado` → Send Message #1 (espera 10 s + 10 s) → Action #1 (agente).
+- Otherwise → Action #3 (Add Tag `victor_ocupado`) → Action #1 (agente).
+- Quitan `victor_ocupado` al terminar: G - Responder Directo (STOP), F3 - Exhibicion (Marcar+Stop), L - Enviar Lineas
+  (Tags + Stop), A - Welcome (Action #2), B - Enviar Telegram (Action #3), C - Enviar Cuentas (STOP).
+- Si la etiqueta quedara pegada, el siguiente mensaje solo espera 20 s más (no se queda mudo).
+Probado: "padrón" + "¿en giro?" a los 12 s → 2 respuestas distintas, sin repetir; exhibición + envío a Cali → imagen 1 vez.
+
+ElevenLabs: el nodo TTS falla siempre y todo sale por "If request failed" en texto (0 audios del bot el 27 y 28-nov,
+`audio_url` vacío). No aparece en Error Logs; revisar créditos/API key de ElevenLabs.
+Regla dura 16: mensajes de máximo 45 palabras (mediana medida antes: 325 caracteres).
+
 ## Revisión 26-nov-2026 (111 chats / 48 h)
 | Error | Causa | Arreglo |
 |---|---|---|
