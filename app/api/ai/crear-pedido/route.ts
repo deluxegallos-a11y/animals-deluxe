@@ -23,9 +23,10 @@ const qty = (x: unknown) => {
   const n = parseInt(String(x ?? "").replace(/[^0-9]/g, ""), 10);
   return n > 0 ? n : 1;
 };
-/** Placeholder del bot ("pendiente", "N/A", "-", "sin dato"…) = dato ausente. */
+/** Placeholder del bot ("pendiente", "N/A", "-", "sin dato"…) = dato ausente.
+ *  "sin" va con espacio: antes `sin\s*\w*` tomaba "Sincelejo"/"Sincé" como vacío (pedido de Sincelejo perdido 26-nov). */
 const esPlaceholder = (s: string) =>
-  !s || /^(pendiente|pend|n\/?a|na|no\s*(aplica|hay|tiene|se)|ninguno?|sin\s*\w*|desconocid[oa]|\.+|-+|\?+|x+)$/i.test(s.trim());
+  !s || /^(pendiente|pend|n\/?a|na|no\s*(aplica|hay|tiene|se)|ninguno?|sin(\s+\w+)?|desconocid[oa]|\.+|-+|\?+|x+)$/i.test(s.trim());
 /** Nombre completo = al menos 2 palabras de ≥2 letras (nombre + apellido). "Luis" solo NO pasa:
  *  Interrapidísimo rechaza guías sin apellidos. */
 const nombreCompletoValido = (s: string): boolean => {
