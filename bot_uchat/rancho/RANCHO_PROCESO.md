@@ -104,3 +104,12 @@ Nota: la duplicación no se puede eliminar al 100 % desde UChat: si el cliente e
 - [~] `npm test` verde (217) · validador OpenAI y revisión del reporte PENDIENTES: la clave de OpenAI en Vercel/local responde 401.
 - [~] Reporte diario: código y cron listos; falta `RANCHO_UCHAT_API_TOKEN` en Vercel (lo pone fily) y clave OpenAI válida.
 - [ ] Live Chat — NO APLICA (el Rancho atiende en UChat).
+
+## Combos navideños (29-nov-2026)
+
+El dueño sacó los combos de 2 meses (flyer "Combos Navideños", del 1 al 31 de diciembre, 50 machos y 50 hembras).
+- Precios, plan separe (mitad y mitad máximo en un mes), líneas de los combos y "la pluma no se escoge": `data/verdad-dueno-rancho.json` → `catalogo_cod`; regla 17 en `09_REGLAS_DURAS_RANCHO.md`.
+- `enviar_combos` reactivada (descripción y prompt en `prompt/6_fn_enviar_combos*.txt`). El subflujo **E - Enviar Combos** manda el flyer de precios, el texto del plan separe (`prompt/7_subflow_combos_texto.txt`) y el flyer de líneas; su STOP ahora quita `victor_ocupado`.
+- `consultar_compra` ya no se dispara con "los pollitos" a secas (solo clientes que ya pagaron); `enviar_exhibicion`, `enviar_cuentas` y `responder` ya no dicen "agotados".
+- Lección: el bot leía "del 1 al 31 de diciembre" y, siendo 29-nov, respondía "apenas salgan". El catálogo dice "YA SALIERON". Y si en el chat ya había dicho "agotados", lo repetía por coherencia: Skills e Information dicen que eso cambió.
+- Probado en el chat web: "ya hay pollitos? quiero uno pa padre" → flyers + texto; "1 macho y 2 hembras, ¿color?" → quinientos mil, mitad y mitad, línea sí, color no; "pasame las cuentas" → cuentas con el plan separe.

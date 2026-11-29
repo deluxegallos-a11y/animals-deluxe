@@ -1,0 +1,5 @@
+✅ ACTIVA — COMBOS NAVIDEÑOS DE 2 MESES (YA SALIERON, van hasta el 31 de diciembre, solo 50 machos y 50 hembras). Manda audio corto + la imagen con todos los precios de los combos + la imagen de las líneas de los combos.
+INVOCAR cuando el cliente pregunta por: combos, combo, combitos, pollitos, pollito, "pollito pa padre", "pollitos de 2 meses", plan separe, lo más barato / lo más económico, combos navideños, "machos y hembras", "parejas de pollitos".
+⛔ NO INVOCAR si YA mandaste la imagen de combos en esta conversación: usa responder (precio del combo + plan separe).
+⛔ NO INVOCAR si ya pagó y pregunta por su combo (eso es consultar_compra).
+⛔ NO INVOCAR si quiere pagar un combo ya escogido (eso es enviar_cuentas).

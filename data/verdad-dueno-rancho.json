@@ -1,6 +1,6 @@
 {
   "_fuente": "Verdad del dueño del Rancho de las Estrellas (Victor). Sale del prompt vigente del agente al 26-nov-2026 (respaldo en bot_uchat/rancho/respaldo_2026-11-26). Lo que no está confirmado va en pendientes: el bot NO lo inventa, escala a la encargada.",
-  "_actualizado": "2026-11-27",
+  "_actualizado": "2026-11-29",
   "ejemplares": [
     {
       "id": "creston",
@@ -37,10 +37,78 @@
   },
   "promo_parejas": "terminada (no ofrecer)",
   "combos_2_meses": {
-    "estado": "agotados",
-    "vuelven": "la próxima tanda sale a finales de diciembre",
-    "se_separan": false,
-    "dar_precio": false
+    "estado": "disponibles YA (salieron el 29 de noviembre)",
+    "nombre": "Combos navideños: ejemplares de 2 meses",
+    "vigencia": "YA SALIERON: se venden y se separan desde hoy; la campaña de combos navideños va hasta el 31 de diciembre. NUNCA digas que están agotados ni que salen después",
+    "edicion": "edición limitada: solo 50 machos y 50 hembras en total (salió poquito animal en este tiro)",
+    "precios": [
+      {
+        "combo": "1 macho",
+        "precio": 200000
+      },
+      {
+        "combo": "1 hembra",
+        "precio": 180000
+      },
+      {
+        "combo": "1 macho + 1 hembra",
+        "precio": 400000
+      },
+      {
+        "combo": "1 macho + 2 hembras",
+        "precio": 500000
+      },
+      {
+        "combo": "2 machos + 3 hembras",
+        "precio": 700000
+      },
+      {
+        "combo": "1 macho + 5 hembras",
+        "precio": 800000
+      },
+      {
+        "combo": "5 machos",
+        "precio": 900000
+      },
+      {
+        "combo": "5 machos + 5 hembras",
+        "precio": 1500000
+      },
+      {
+        "combo": "10 machos",
+        "precio": 1800000
+      }
+    ],
+    "plan_separe": "paga la mitad y la otra mitad máximo en un mes",
+    "envio_inmediato": "hay algunos listos para envío inmediato",
+    "escoger": "puede escoger la línea; la pluma (color) no se deja escoger",
+    "envio": "envíos nacionales a toda Colombia en bus (mismas tarifas de envío); el día que viaja se manda video antes de empacar",
+    "fuera_de_tabla": "combinación que no está en la tabla: ofrecer la más cercana de la tabla; si insiste → escalar_humano, sin inventar precio",
+    "lineas": [
+      "Hacienda Gissel",
+      "Ángel Martínez",
+      "Herradura",
+      "Diamante Azul",
+      "Mon Diez",
+      "Dennis Rodman",
+      "Secreto",
+      "Duhamel Colón",
+      "Tiger Woodz",
+      "Dólar",
+      "Padrino",
+      "Papi",
+      "Boyka",
+      "Caníbal",
+      "Esmeraldero",
+      "Caña Raza",
+      "Exclusivo",
+      "Kain",
+      "Chamo Venezolano",
+      "Miguel Ovalle",
+      "Goyito García"
+    ],
+    "se_separan": true,
+    "dar_precio": true
   },
   "proceso_compra": {
     "abono_minimo": 200000,
@@ -132,9 +200,8 @@
   ],
   "pendientes": [
     "¿El crestón de 6 meses puede venderse como padrote joven? ¿Hay padrón 'mediano' más barato?",
-    "Precio de los combos de 2 meses de la tanda de finales de diciembre",
     "Datos de Western Union (a nombre de quién) para que el bot no tenga que escalar"
   ],
-  "edades_que_manejamos": "solo combos de 2 meses y ejemplares de 6 meses en adelante (no hay de 3, 4 o 5 meses)",
+  "edades_que_manejamos": "solo combos de 2 meses (combos navideños, disponibles en diciembre) y ejemplares de 6 meses en adelante (no hay de 3, 4 o 5 meses)",
   "facebook": "https://www.facebook.com/share/1FxjRgvd4K/"
 }

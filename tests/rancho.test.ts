@@ -25,11 +25,20 @@ test("precios en palabras para el audio", () => {
   assert.equal(enPalabras(200_000), "doscientos mil");
 });
 
-test("combos agotados: el catálogo nunca da precio de combos", () => {
-  assert.equal(v.combos_2_meses.dar_precio, false);
+test("combos navideños: la tabla del flyer del dueño (29-nov), plan separe y pluma que no se escoge", () => {
+  assert.equal(v.combos_2_meses.dar_precio, true);
   const combos = cat.split("\n\n").find((b) => b.startsWith("COMBOS"))!;
-  assert.doesNotMatch(combos, /\$\d/);
-  assert.match(combos, /agotados/);
+  for (const [c, p] of [["1 macho", "$200.000"], ["1 hembra", "$180.000"], ["1 macho + 1 hembra", "$400.000"],
+    ["1 macho + 2 hembras", "$500.000"], ["2 machos + 3 hembras", "$700.000"], ["1 macho + 5 hembras", "$800.000"],
+    ["5 machos", "$900.000"], ["5 machos + 5 hembras", "$1.500.000"], ["10 machos", "$1.800.000"]])
+    assert.ok(combos.includes(`• ${c}: `) && combos.includes(p), `${c} ${p}`);
+  assert.match(combos, /mitad y la otra mitad máximo en un mes/);
+  assert.match(combos, /pluma \(color\) no se deja escoger/);
+  assert.match(combos, /50 machos y 50 hembras/);
+  assert.match(combos, /YA SALIERON/);
+  assert.doesNotMatch(combos.replace(/NUNCA digas que están agotados/, ""), /agotados/);
+  assert.equal(enPalabras(180_000), "ciento ochenta mil");
+  assert.equal(enPalabras(1_800_000), "un millón ochocientos");
 });
 
 test("envío internacional: solo las cifras del dueño (Angel Portugal: inventó '500 a 700 dólares' a Perú)", () => {
