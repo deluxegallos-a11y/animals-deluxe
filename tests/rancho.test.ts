@@ -34,6 +34,7 @@ test("combos navideños: la tabla del flyer del dueño (29-nov), plan separe y p
     assert.ok(combos.includes(`• ${c}: `) && combos.includes(p), `${c} ${p}`);
   assert.match(combos, /mitad y la otra mitad máximo en un mes/);
   assert.match(combos, /pluma \(color\) no se deja escoger/);
+  assert.match(combos, /SÍ puede llevar VARIAS líneas/);
   assert.match(combos, /50 machos y 50 hembras/);
   assert.match(combos, /YA SALIERON/);
   assert.doesNotMatch(combos.replace(/NUNCA digas que están agotados/, ""), /agotados/);
