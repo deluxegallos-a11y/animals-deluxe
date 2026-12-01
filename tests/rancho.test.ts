@@ -37,6 +37,8 @@ test("combos navideños: la tabla del flyer del dueño (29-nov), plan separe y p
   assert.match(combos, /SÍ puede llevar VARIAS líneas/);
   assert.match(combos, /50 machos y 50 hembras/);
   assert.match(combos, /YA SALIERON/);
+  assert.match(combos, /a partir del 8 de diciembre/); // 30-nov: la encargada dijo despacho desde el 8; el bot la contradijo con "envío inmediato"
+  assert.doesNotMatch(combos.replace(/nunca digas envío inmediato/, ""), /envío inmediato/);
   assert.doesNotMatch(combos.replace(/NUNCA digas que están agotados/, ""), /agotados/);
   assert.equal(enPalabras(180_000), "ciento ochenta mil");
   assert.equal(enPalabras(1_800_000), "un millón ochocientos");

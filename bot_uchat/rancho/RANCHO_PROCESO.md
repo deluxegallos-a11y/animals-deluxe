@@ -114,3 +114,17 @@ El dueño sacó los combos de 2 meses (flyer "Combos Navideños", del 1 al 31 de
 - Lección: el bot leía "del 1 al 31 de diciembre" y, siendo 29-nov, respondía "apenas salgan". El catálogo dice "YA SALIERON". Y si en el chat ya había dicho "agotados", lo repetía por coherencia: Skills e Information dicen que eso cambió.
 - Probado en el chat web: "ya hay pollitos? quiero uno pa padre" → flyers + texto; "1 macho y 2 hembras, ¿color?" → quinientos mil, mitad y mitad, línea sí, color no; "pasame las cuentas" → cuentas con el plan separe.
 - 29-nov (tarde): el dueño reportó que Victor decía "una sola línea por combo". Corregido: un combo SÍ puede llevar varias líneas (catálogo, regla 17, Skills, enviar_combos, responder, enviar_cuentas). Probado: "¿macho Mon Diez y hembras Diamante Azul en el mismo combo?" → "Claro que sí mi león, en el combo podés escoger varias líneas".
+
+## Combos: una sola imagen y saludo único (30-nov-2026)
+Chat real 6:02 p. m.: saludo ×2, flyer de combos + texto de 11 líneas + flyer de líneas, y Victor contradijo a la encargada
+("despachamos a partir del 8 de diciembre" → "ya hay listos para envío inmediato").
+- **E - Enviar Combos** (SIN y CON audio): quitado el flyer de líneas; queda UNA imagen (precios) + texto de 4 líneas
+  (`prompt/7_subflow_combos_texto.txt`). El flyer de líneas solo sale con enviar_lineas. Publicado.
+- **A - Welcome**: Condition al inicio — si ya tiene `saludo_recibido` → Action #2 (quita `victor_ocupado`) → STOP, sin
+  repetir el saludo. Publicado.
+- Despacho de combos: "a partir del 8 de diciembre" (dato de la encargada) en catálogo, regla 17, Skills y enviar_combos;
+  nunca "envío inmediato"; si la encargada ya dio una fecha en el chat, esa manda. Test en `tests/rancho.test.ts`.
+- Probado en chat web: "Hola" repetido = sin saludo; "lo de los pollitos" = 1 imagen + 4 líneas; "¿envío inmediato?" =
+  "se despachan a partir del 8 de diciembre".
+- Ojo operación: cuando la encargada escribe desde el celular (WhatsApp Business), UChat pausa al bot; en ese chat el
+  cliente quedó 20 min sin respuesta. Las 2 imágenes extra (galería combos + líneas) las mandó ella, no el bot.
