@@ -76,3 +76,16 @@ test("reporte: el Rancho sale con su nombre y su juez no castiga el abono para v
   assert.match(JUEZ_RANCHO, /abono desde doscientos mil para ver la galería/);
   assert.match(JUEZ_RANCHO, /fotos_mal_o_telegram_repetido/);
 });
+
+test("errores 1-dic: línea fuera de lista, Telegram no mandado, cierre prohibido, gallo grande", () => {
+  assert.match(reglas, /Esa linea no la tengo en los combos/);
+  assert.match(reglas, /pureza/);
+  // Tito Díaz es línea de ejemplares grandes, pero NO de combos
+  const cat = catalogoCod();
+  const combos = cat.slice(cat.indexOf("Líneas de los combos"), cat.indexOf("CÓMO SE COMPRA"));
+  assert.doesNotMatch(combos, /Tito/i);
+  assert.match(cat.slice(cat.indexOf("LÍNEAS QUE MANEJAMOS")), /Tito Diaz/);
+  assert.match(reglas, /SOLO si el enlace t\.me ya esta en este chat/);
+  assert.match(reglas, /nunca termines con "¿Te ayudo con algo mas\?"/);
+  assert.match(reglas, /NO pollitos de 2 meses/);
+});

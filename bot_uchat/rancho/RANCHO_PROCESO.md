@@ -128,3 +128,14 @@ Chat real 6:02 p. m.: saludo ×2, flyer de combos + texto de 11 líneas + flyer 
   "se despachan a partir del 8 de diciembre".
 - Ojo operación: cuando la encargada escribe desde el celular (WhatsApp Business), UChat pausa al bot; en ese chat el
   cliente quedó 20 min sin respuesta. Las 2 imágenes extra (galería combos + líneas) las mandó ella, no el bot.
+
+## Revisión 1-dic-2026 (75 chats desde el arreglo del 30-nov, 8 pm)
+Bien: 0 "envío inmediato", 0 saludos dobles, combos con 1 imagen, mediana 153 caracteres (antes 325), cuentas nunca dobles.
+| Error | Arreglo |
+|---|---|
+| Combo con hembra "Tito Díaz" (no está en las 21 líneas de combos) + "líneas puras, nada de inbridos" | regla 9: dos listas (grandes 37 / combos 21), "esa línea no la tengo en los combos", sin pureza inventada |
+| "Arriba te dejé el Telegram" sin haberlo mandado (2 chats) | regla 5: solo si el enlace t.me está en el chat; si no, enviar_telegram |
+| "¿Te ayudo con algo más?" ×6 | regla 18: cierre sin esa pregunta |
+| Pedía gallo pa jugar ya y le ofrecía pollitos | regla 19: lo que busca el cliente manda |
+| Imagen + texto de combos ×2 con 3 mensajes en el mismo minuto | PENDIENTE en UChat: candado en E - Enviar Combos (si ya tiene `combos_enviados` → "arriba te dejé los combos") |
+Nota: `victor_ocupado` queda puesto en chats escalados (D no lo quita); no afecta porque el filtro para `ya_escalado` primero.
