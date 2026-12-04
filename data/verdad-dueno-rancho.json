@@ -1,6 +1,6 @@
 {
   "_fuente": "Verdad del dueño del Rancho de las Estrellas (Victor). Sale del prompt vigente del agente al 26-nov-2026 (respaldo en bot_uchat/rancho/respaldo_2026-11-26). Lo que no está confirmado va en pendientes: el bot NO lo inventa, escala a la encargada.",
-  "_actualizado": "2026-11-26",
+  "_actualizado": "2026-11-29",
   "ejemplares": [
     {
       "id": "creston",
@@ -37,16 +37,93 @@
   },
   "promo_parejas": "terminada (no ofrecer)",
   "combos_2_meses": {
-    "estado": "agotados",
-    "vuelven": "en unos 2 meses, sin fecha fija",
-    "se_separan": false,
-    "dar_precio": false
+    "estado": "disponibles YA (salieron el 29 de noviembre)",
+    "nombre": "Combos navideños: ejemplares de 2 meses",
+    "vigencia": "YA SALIERON: se venden y se separan desde hoy; la campaña de combos navideños va hasta el 31 de diciembre. NUNCA digas que están agotados ni que salen después",
+    "edicion": "edición limitada: solo 50 machos y 50 hembras en total (salió poquito animal en este tiro)",
+    "precios": [
+      {
+        "combo": "1 macho",
+        "precio": 200000
+      },
+      {
+        "combo": "1 hembra",
+        "precio": 180000
+      },
+      {
+        "combo": "1 macho + 1 hembra",
+        "precio": 400000
+      },
+      {
+        "combo": "1 macho + 2 hembras",
+        "precio": 500000
+      },
+      {
+        "combo": "2 machos + 3 hembras",
+        "precio": 700000
+      },
+      {
+        "combo": "1 macho + 5 hembras",
+        "precio": 800000
+      },
+      {
+        "combo": "5 machos",
+        "precio": 900000
+      },
+      {
+        "combo": "5 machos + 5 hembras",
+        "precio": 1500000
+      },
+      {
+        "combo": "10 machos",
+        "precio": 1800000
+      }
+    ],
+    "plan_separe": "paga la mitad y la otra mitad máximo en un mes",
+    "envio_inmediato": "hay algunos listos para envío inmediato",
+    "escoger": "un mismo combo SÍ puede llevar VARIAS líneas (ej. el macho Mon Diez y las hembras Diamante Azul y Secreto); el cliente escoge las líneas que quiera de la lista; la pluma (color) no se deja escoger. NUNCA digas que el combo es de una sola línea",
+    "envio": "envíos nacionales a toda Colombia en bus (mismas tarifas de envío); el día que viaja se manda video antes de empacar",
+    "fuera_de_tabla": "combinación que no está en la tabla: ofrecer la más cercana de la tabla; si insiste → escalar_humano, sin inventar precio",
+    "lineas": [
+      "Hacienda Gissel",
+      "Ángel Martínez",
+      "Herradura",
+      "Diamante Azul",
+      "Mon Diez",
+      "Dennis Rodman",
+      "Secreto",
+      "Duhamel Colón",
+      "Tiger Woodz",
+      "Dólar",
+      "Padrino",
+      "Papi",
+      "Boyka",
+      "Caníbal",
+      "Esmeraldero",
+      "Caña Raza",
+      "Exclusivo",
+      "Kain",
+      "Chamo Venezolano",
+      "Miguel Ovalle",
+      "Goyito García"
+    ],
+    "se_separan": true,
+    "dar_precio": true
   },
   "proceso_compra": {
     "abono_minimo": 200000,
     "pasos": "abono desde $200.000 → galería de 4-5 ejemplares → elige y paga el saldo → envío en bus; si no le gusta ninguno se le devuelve el abono a una cuenta de Colombia",
     "fotos": "imagen de precios por WhatsApp + Telegram gratis; las fotos de los disponibles van con el abono",
-    "color": "se escoge en la galería, después del abono"
+    "color": "se escoge en la galería, después del abono",
+    "galeria_con_abono_para_todos": true,
+    "estrategia_empatica": [
+      "Todos ponen el abono para ver la galería, también los clientes que ya compraron; no hay excepciones.",
+      "El porqué, en palabras de Victor: 'Mira mi socio, te cuento por qué es el abono para mirar galería: yo vivo lejos de la finca y me toca ir hasta allá para hacerte una galería personalizada con base en lo que tú necesitas. Por eso no me sale hacer galerías solo para mirar.'",
+      "Si solo quiere mirar y analizar antes de decidir: le pasas el Telegram, donde Victor sube todo su contenido (si no tiene Telegram, el Facebook).",
+      "El abono NO es un pago extra: se descuenta del precio del ejemplar. Si en la galería no le gusta ninguno, se le devuelve completo a una cuenta de Colombia.",
+      "Confianza: diecisiete años en el mismo número y garantía (si corre o sale ordinario se cambia).",
+      "Con cariño y sin presionar: se explica una sola vez; si duda, se le da tiempo y se le deja la puerta abierta."
+    ]
   },
   "envios": {
     "medio": "bus (las transportadoras no reciben animales)",
@@ -59,20 +136,28 @@
       "Venezuela",
       "Panamá"
     ],
-    "internacional_costo": null
+    "internacional_costo": null,
+    "internacional": {
+      "Ecuador": "50 dólares por cada ejemplar",
+      "Perú": "150 dólares por cada ejemplar",
+      "Venezuela": "70 dólares por cada ejemplar",
+      "Panamá": "no se cotiza por aquí: se comunica con nuestra sede en Panamá al 6889-5322",
+      "otros_paises": "no confirmados → escalar_humano, sin dar cifra"
+    }
   },
   "pagos": {
     "titular": "Santiago Gomez",
     "bancolombia_ahorros": "(en UChat: subflujo C - Enviar Cuentas)",
     "nequi": "(en UChat: subflujo C - Enviar Cuentas)",
     "ecuador": "hay cuenta en Ecuador (la da la encargada)",
-    "otros_medios": null
+    "otros_medios": "Addi, Zelle, PayPal y otros medios NO se reciben (el asesor confirmó 'Addi no' el 27-nov).",
+    "internacional": "solo Western Union (los datos los da la encargada)"
   },
   "garantia": "si corre o sale ordinario se cambia; 17 años en el mismo número",
   "telegram": "https://t.me/elranchodelasestrellas",
   "derivar": {
-    "productos_droga_vitaminas": "+57 315 7652850 (hermano, Rooster Deluxe)",
-    "rifas_eventos": "+57 305 292 4944"
+    "productos_droga_vitaminas": "315 765 2850 (mi hermano, Rooster Deluxe)",
+    "rifas_eventos": "305 292 4944"
   },
   "lineas": [
     "Tony Montana",
@@ -114,11 +199,9 @@
     "El Mexicano"
   ],
   "pendientes": [
-    "Costo del envío a Ecuador, Perú, Venezuela y Panamá (el bot inventó 500-700 dólares a Perú)",
-    "¿Aceptan Zelle, PayPal u otro medio para clientes de fuera? ¿Cuál es la cuenta de Ecuador?",
-    "¿Hay pollitas/pollos de 3-4 meses o solo 2 meses (combos) y 6+ meses?",
     "¿El crestón de 6 meses puede venderse como padrote joven? ¿Hay padrón 'mediano' más barato?",
-    "¿Se puede mostrar la galería sin abono a clientes que ya compraron antes?",
-    "Fecha aproximada de la próxima tanda de combos y su precio"
-  ]
+    "Datos de Western Union (a nombre de quién) para que el bot no tenga que escalar"
+  ],
+  "edades_que_manejamos": "solo combos de 2 meses (combos navideños, disponibles en diciembre) y ejemplares de 6 meses en adelante (no hay de 3, 4 o 5 meses)",
+  "facebook": "https://www.facebook.com/share/1FxjRgvd4K/"
 }

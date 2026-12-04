@@ -1,0 +1,12 @@
+🚨 INVOCAR solo cuando el cliente CONFIRMA que va a pagar y YA sabe el precio y cómo se paga (ejemplar: abono desde $200.000; combo navideño: la mitad y la otra mitad máximo en un mes).
+
+CUANDO SI:
+A) Palabra de pago: "quiero pagar", "como te pago", "pasame las cuentas", "voy a consignar", "dale arrancamos".
+B) Dice "si" / "dale" / "listo" / "lo quiero" DESPUES de darle el precio (ejemplar, promo en cuido o combo) y cómo se paga.
+
+CUANDO NO (usa responder):
+- Apenas nombra un producto, combo o precio y aún no le explicaste precio + forma de pago: primero eso y "¿te paso las cuentas mi león?".
+- Pide fotos: enviar_exhibicion o enviar_telegram. Pide la tabla de combos: enviar_combos.
+- Cliente de otro país: escalar_humano (Western Union).
+
+⛔ NO INVOCAR si YA mandaste las cuentas en esta conversación, salvo que las pida de nuevo ("mandame las cuentas otra vez", "no me llegaron").
