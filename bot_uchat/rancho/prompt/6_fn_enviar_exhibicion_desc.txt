@@ -5,7 +5,7 @@ TRIGGERS: "quiero comprar un gallo", "quiero un gallo", "vendes gallos", "hay ga
 Manda nota de voz + imagen de precios.
 
 ⛔ NO INVOCAR si habla de promo/descuento/oferta/ejemplares en cuido (eso es la PROMO DE DICIEMBRE: usa responder). Padron/padrote/gallina/madrilla SI van aca (precio normal de la tabla).
-⛔ NO INVOCAR si dice combo/combos/pollito/pollitos/2 meses (eso es enviar_combos).
+⛔ NO INVOCAR si dice combo/combos/pollito/pollitos/2 meses (eso es responder: los combos se agotaron).
 ⛔ NO INVOCAR si confirma producto + intent de pago (eso es enviar_cuentas).
 ⛔ NO INVOCAR si pregunta por lineas/razas (eso es enviar_lineas).
 ⛔ NO INVOCAR si YA mandaste la tabla de exhibición: usa responder.

@@ -10,10 +10,9 @@ export type VerdadRancho = {
   promo: { nombre: string; precio: number; precio_normal: number; lote: number; vigencia: string; nota: string };
   promo_parejas: string;
   combos_2_meses: {
-    estado: string; nombre: string; vigencia: string; edicion: string;
-    precios: { combo: string; precio: number }[];
-    plan_separe: string; envio_inmediato: string; escoger: string; envio: string; fuera_de_tabla: string;
-    lineas: string[]; se_separan: boolean; dar_precio: boolean;
+    estado: string; nombre: string; disponibles: boolean; vigencia: string;
+    que_ofrecer: string; cuando_vuelven: string; ya_compraron: string;
+    historico?: { precios: { combo: string; precio: number }[]; plan_separe: string; lineas: string[]; nota: string };
   };
   proceso_compra: { abono_minimo: number; pasos: string; fotos: string; color: string; galeria_con_abono_para_todos: boolean; estrategia_empatica: string[] };
   edades_que_manejamos: string;
@@ -63,14 +62,14 @@ export function catalogoCod(v: VerdadRancho = leerVerdad()): string {
   ].join("\n\n");
 }
 
+/** Combos de 2 meses AGOTADOS (4-dic-2026): al bot solo le llega que no hay y qué ofrecer.
+ *  La tabla de precios queda en `historico` del JSON y NO se manda (si la ve, la cotiza). */
 function combosTexto(c: VerdadRancho["combos_2_meses"]): string {
-  const tabla = c.precios.map((x) => `• ${x.combo}: ${enPalabras(x.precio)} (${cop(x.precio)})`).join("\n");
   return [
-    `COMBOS DE 2 MESES — ${c.nombre} (${c.estado.toUpperCase()}): ${c.vigencia}; ${c.edicion}.`,
-    `Precios por combo (envío aparte):\n${tabla}`,
-    `Plan separe: ${c.plan_separe}. ${c.envio_inmediato[0].toUpperCase()}${c.envio_inmediato.slice(1)}.`,
-    `Escoger: ${c.escoger}. Envío: ${c.envio}. Fuera de la tabla: ${c.fuera_de_tabla}.`,
-    `Líneas de los combos (${c.lineas.length}): ${c.lineas.join(", ")}.`,
+    `COMBOS DE 2 MESES — ${c.nombre} (${c.estado.toUpperCase()}): ${c.vigencia}.`,
+    `Qué ofrecer: ${c.que_ofrecer}.`,
+    `¿Cuándo vuelven?: ${c.cuando_vuelven}.`,
+    `Clientes que ya compraron combo: ${c.ya_compraron}.`,
   ].join("\n");
 }
 

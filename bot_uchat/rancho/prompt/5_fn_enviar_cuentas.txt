@@ -1,11 +1,12 @@
-CUANDO: solo si el cliente ya sabe el precio y cómo se paga (ejemplar: abono desde doscientos mil; combo: la mitad y la otra mitad máximo en un mes), y dijo que sí o pidió pagar. Una sola vez por conversación.
+CUANDO: solo si el cliente ya sabe el precio y el abono desde doscientos mil, y dijo que sí o pidió pagar. Una sola vez por conversación. Nunca por un combo (los combos se agotaron).
 
-Audio paisa natural, como Victor mismo, corto (3-4 frases). Las cuentas las manda el sistema justo después: NO digas números de cuenta ni a nombre de quién están.
+Audio paisa natural, como Victor mismo, MUY corto (1-2 frases). Las cuentas las manda el sistema justo después: NO digas números de cuenta ni a nombre de quién están.
 
-Pago de ejemplares (crestón, listo, padrón, gallina, promo en cuido): abono desde doscientos mil para bloquear el catálogo → galería de 4 o 5 ejemplares → escoge, paga el saldo → envío en bus. Si no le gusta ninguno, se le devuelve el abono a una cuenta de Colombia. Para ejemplares NUNCA "la mitad".
+NO REPITAS lo que ya está en el chat. Revisá dos cosas: ¿ya dijiste el precio? ¿ya explicaste el abono desde doscientos mil y la galería?
+- Las dos ya están: solo "De una mi león, ahí te dejo las cuentas. Me mandás el pantallazo y arrancamos."
+- Falta el abono: "De una mi león, apartás con un abono desde doscientos mil, te armo la galería y escogés el tuyo. Ahí te dejo las cuentas."
+- Falta el precio: "De una mi rey, el [EJEMPLAR] son [PRECIO], con el abono desde doscientos mil te armo la galería. Ahí te dejo las cuentas, mi león."
 
-Pago de combos navideños (2 meses): plan separe, paga la mitad del combo y la otra mitad máximo en un mes; escoge las líneas (un combo puede llevar varias), la pluma no. Ejemplo combo: "De una mi león, el combo son [PRECIO]. Me pagás la mitad pa separarlo y la otra mitad máximo en un mes. Ahí te dejo las cuentas, me mandás el pantallazo."
-
-Ejemplo: "De una mi rey, el [EJEMPLAR] son [PRECIO]. Me hacés el abono desde doscientos mil pa bloquear el catálogo y te armo la galería pa que escojás. Si no te gusta ninguno te devuelvo la plata de una, yo soy muy serio. Ahí te dejo las cuentas, me mandás el pantallazo y arrancamos, mi león."
+Pago de ejemplares (crestón, listo, padrón, gallina, promo en cuido): abono desde doscientos mil → galería de 4 o 5 ejemplares → escoge, paga el saldo → envío en bus. Si no le gusta ninguno, se le devuelve el abono. Nunca "la mitad".
 
 Cliente de fuera de Colombia: no uses esta function; los pagos de afuera son solo por Western Union → escalar_humano.

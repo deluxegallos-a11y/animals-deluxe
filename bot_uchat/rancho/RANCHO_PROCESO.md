@@ -139,3 +139,87 @@ Bien: 0 "envío inmediato", 0 saludos dobles, combos con 1 imagen, mediana 153 c
 | Pedía gallo pa jugar ya y le ofrecía pollitos | regla 19: lo que busca el cliente manda |
 | Imagen + texto de combos ×2 con 3 mensajes en el mismo minuto | PENDIENTE en UChat: candado en E - Enviar Combos (si ya tiene `combos_enviados` → "arriba te dejé los combos") |
 Nota: `victor_ocupado` queda puesto en chats escalados (D no lo quita); no afecta porque el filtro para `ya_escalado` primero.
+
+## Revisión 3-dic-2026 (100 chats, 2–3 dic)
+| Error | Arreglo |
+|---|---|
+| Panamá (+507 "José Luis"): "ya te comunico con la encargada" en vez del número; el dueño quiere el número para TODOS | regla 20 + catálogo (+507 6889-5322, nunca escalar) · Skills/Constraints/responder en archivos (FALTA pegar en UChat) · test |
+| 6 dobles el 2-dic: mensaje del anuncio + "Hola/Buenas/audio" 13 s después → promo repetida ~30 s después (el candado no los frena) | regla 21 (subida) · PENDIENTE revisar en el Main Flow por qué el 2º mensaje corre otra vez el agente |
+| OpenAI local/Vercel sigue 401 (validador y reporte diario sin juez) | pendiente clave nueva |
+Pendiente del dueño: Facebook — responder cada comentario ("te escribí al privado") y por privado mandar a WhatsApp; solo pedidos por WhatsApp.
+Pruebas en chat web 3-dic (tarde): Panamá 1er mensaje → +507 6889-5322 OK; pedir pollita/combo después → al inicio vendía; con Skills "# PANAMÁ PRIMERO" (al final) + Constraints 12 (pegados y verificados tras recargar) da el número, pero en un chat que ya tenía precios todavía menciona el precio. Anuncio + "Buenas" a 12 s → DOBLE reproducido (mismo texto a 12 s): el 2º mensaje entra directo al agente, no pasa por el candado. Cuentas OK. Chat web nuevo: saluda al abrir y repite el saludo sin contestar la promo (solo chat web; en WhatsApp no pasa). Webchat nuevo = borrar cookie conv_token.
+
+## Combos agotados y "no repetir" (4-dic-2026)
+El dueño: "ya no tengo combos disponibles… salieron cien animalitos… todavía está ofreciendo los combos… repite algunas cosas varias veces".
+Revisión de 136 chats (3–4 dic): saludo ×2 (mensaje del anuncio + "Buenas" en el mismo segundo), promo ×2, al mandar cuentas repetía
+precio + todo el proceso del abono que acababa de decir, despedidas largas ×7 cuando el cliente solo agradece.
+| Cambio | Dónde |
+|---|---|
+| Combos AGOTADOS: el catálogo ya no lleva tabla de precios, plan separe ni líneas de combos (quedan en `historico` del JSON, no van al bot); se ofrece la promo en cuido o un ejemplar grande; "¿cuándo vuelven?" → "todavía no tengo fecha" | `data/verdad-dueno-rancho.json`, `lib/rancho/botfields.ts` → `catalogo_cod` (subido) |
+| Reglas 3, 7, 9, 10, 16, 17 reescritas sin combos; regla 22 NO REPITAS (cuentas sin repetir precio/proceso, gracias = una frase corta) | `09_REGLAS_DURAS_RANCHO.md` → `reglas_cod` (subido) |
+| Skills sección 6 = combos agotados; "sí" a "¿te cuento cómo apartás?" = explicar el abono, no cuentas | `prompt/2_skills.txt` (pegado, verificado tras recargar) |
+| Information sin combos | `prompt/3_information.txt` (pegado, chips intactos) |
+| enviar_combos DESACTIVADA (ya no estaba conectada al agente); responder, enviar_cuentas, consultar_compra, enviar_exhibicion sin combos; enviar_cuentas corto según lo que ya se dijo | AI Functions (guardadas y verificadas) |
+Probado en chat web: "pollito pa padre" → "se me acabaron" + promo; "1 macho y 2 hembras, ¿cuándo vuelven?" → sin precio, "todavía no tengo fecha";
+promo → "sí, cuéntame" → explica el abono → "pásame las cuentas" → cuentas con 1 línea corta; "gracias" ×2 → "Amén mi león, bendiciones." (corta; el agente
+siempre contesta algo, no puede quedarse callado). Contactos de prueba nuevos con `prueba_bot`: f276483u1090483471, f276483u1090487571 (excluidos del reporte).
+PENDIENTE: el saludo fijo sale dos veces cuando llegan dos mensajes en el mismo segundo (dos corridas del A - Welcome a la vez); se arregla en el flujo, no en el prompt.
+Respaldo del vivo antes de pegar: `respaldo_2026-12-04/` (fuera de git).
+
+## Respuestas dobles: el reintento pregunta al backend (8-dic-2026)
+Síntoma: 4 de 69 chats (Uriel, Fernando, Ivan, Pedro) recibieron la misma respuesta dos veces, ~30 s aparte, cuando el
+cliente mandó un 2º mensaje mientras Victor respondía. Reproducido en el chat web.
+Causa: tras la espera de 20 s, **Condition #2 lee el estado VIEJO del contacto** (el de cuando llegó el 2º mensaje):
+ve `victor_ocupado` aunque la respuesta ya lo quitó, y SIEMPRE vuelve a correr el agente → repite lo ya dicho.
+(Probado: el sondeo de etiquetas mostró `victor_ocupado` quitado a los :44 y vuelto a poner a los :05.)
+Lo que NO sirvió: darle al agente un "Custom input text" de aviso ("si ya contestaste, NADA_NUEVO") — lo ignoró y repitió
+idéntico; además ese campo apaga el procesamiento de audios e imágenes (13 % de los mensajes son audio).
+Arreglo (publicado):
+- Main Flow, camino de reintento: Action #4 (quita candado) → 🛡 Reintento: ¿escalado? → **🌐 ¿Ya se respondió? (backend)**
+  [Set `victor_reintento`=si · External Request POST `https://animalsdeluxe.com/api/rancho/reintento` con
+  `{"user_ns":"{{user_ns}}"}` y header `x-reintento-key`; mapea `$.responder` → `victor_reintento`; si falla → Action #3]
+  → **¿Responder otra vez?** (`victor_reintento` = no → termina callado; si no → Action #3 → agente normal).
+- Backend `lib/rancho/reintento.ts` lee el chat FRESCO por API y decide: mensaje del cliente después de la última respuesta
+  → sí; audio/foto mientras respondía → sí; si no, ¿la respuesta ya cubre los mensajes que llegaron en los 20 s previos?
+  Juez OpenAI si hay clave válida (hoy la de Vercel NO sirve: 401), si no reglas (`cubiertoPorReglas`: relleno, precio
+  pedido y dado, palabras con contenido presentes en la respuesta, sinónimos fotos/envío/pago). Ante falla → sí.
+- Env en Vercel (producción): `RANCHO_UCHAT_API_TOKEN`, `RANCHO_REINTENTO_KEY` (copia en `.env.local`).
+- Simulación sobre 72 h reales: 52 casos de "2º mensaje mientras respondía" → calla en 5 (todos duplicados correctos), responde en 47.
+- Pruebas en el chat web: "promo de cuido" + "a que precio" → 1 sola respuesta (`victor_reintento`=no);
+  "crestón cuánto vale" + "envío a Medellín" → contesta aparte lo de Medellín (`victor_reintento`=si).
+- Tests: `tests/rancho.test.ts` (casos "doble: …").
+Pendiente: el agente a veces repite el precio en la 2ª respuesta aunque conteste lo nuevo (estilo del prompt, regla 22).
+Restos inofensivos: campo `victor_txt_run` y etiqueta `dbg_reintento` (de la prueba que no sirvió), sin uso.
+
+## Dobles por carrera: revisión antes de enviar (9-dic-2026)
+Revisión de 47 chats (20 h después del reintento): quedaban 3 dobles en 2 chats, ya no a ~30 s (camino del reintento)
+sino a ~14–17 s: el mensaje del cliente llega en el MISMO segundo en que el bot responde, antes de que el STOP pare al
+agente → entra directo al agente (sin candado) y repite casi lo mismo, ignorando lo nuevo (pangue.ortiz "envío a Albán",
+Daniel con videos). Otro: tras "👆 Ya te pasé las cuentas" el reintento corrió bien (había pregunta nueva) pero el agente
+volvió a llamar enviar_cuentas (subflujo C, sin esta revisión).
+- **G - Responder Directo**: Start → **🧹 ¿Ya lo dije? (backend)** [Set `victor_enviar`(f276483v19636979)=si · POST
+  `https://animalsdeluxe.com/api/rancho/duplicado` `{"user_ns":"{{user_ns}}","texto":"{{respuesta}}"}` con `x-reintento-key`;
+  `$.enviar` → `victor_enviar`; si falla → Action #2] → **¿Mandar?** (`victor_enviar` = no → 🛑 STOP sin mandar; si no → Action #2).
+- Backend `decidirEnvio` (lib/rancho/reintento.ts): "no" si el bot mandó un texto con ≥60 % de palabras en común
+  (sobre el más largo) en los últimos 60 s. Textos de menos de 4 palabras y mensajes del asesor no cuentan. La ruta
+  tolera JSON roto (UChat no escapa comillas ni saltos de línea).
+- Simulación en 4 días (241 chats, 799 respuestas): bloquea 20, todas repeticiones. Con ventana de 90 s bloqueaba 1 legítima → 60 s.
+- Probado en el chat web (respuesta normal sale, log `rancho_duplicado … si`) y con un cliente real (parecido 0.38 → sale).
+- Pendiente: el mismo chequeo en C - Enviar Cuentas (mensaje fijo "👆 Ya te pasé las cuentas" repetido).
+
+## ElevenLabs desconectado + el agente sabe que ya respondió (10-dic-2026)
+Caso real (Torres, 9-dic 18:38): foto + "Q vale ese" en el mismo segundo de la respuesta → el MISMO texto otra vez a los 16 s.
+Reproducido en el chat web. Con los logs se vio que la segunda copia NO pasa por G - Responder Directo: el agente la manda
+como texto directo, sin función, sin revisión y dejando el candado puesto. Causa: la función `responder` no le devolvía nada
+al agente → en su historial la respuesta "no había salido" y la volvía a mandar igual.
+- **G - Responder Directo**: Start → **⏹ Parar agente ya** [AI Function Result "OK: mensaje entregado al cliente." · Stop AI
+  Agent] → 🧹 ¿Ya lo dije? → ¿Mandar? → Send Message #2 (texto) → 🛑 STOP. Así un mensaje que llega mientras se envía
+  pasa por el candado del Main Flow (espera + /api/rancho/reintento) en vez de entrar al agente.
+- **ElevenLabs desconectado** (nunca mandó un audio; cada respuesta esperaba a que fallara): en G, C, B - Enviar Telegram,
+  D, A, E, L y F3 lo que apuntaba al TTS ahora va directo al texto de respaldo. Nodos TTS quedan sueltos (reconectables).
+  Siguen conectados en B - Telegram Redirect, E3 - Combos Guard Envio y H - Escalar Silencioso: ahí no hay texto de respaldo
+  (si el TTS falla no mandan nada, igual que antes).
+- /api/rancho/duplicado: solo cuenta como doble si el cliente NO escribió más de 1 s después del mensaje parecido
+  (si volvió a preguntar "¿qué vale?", la respuesta sale). Simulación 5 días: 1101 respuestas, 15–16 bloqueadas, todas repetidas.
+- Pruebas chat web: "q vale el padrón" + "q vale ese" a 11 s → 1 respuesta; "crestón" + "¿mandan a Pasto?" → 1 respuesta con
+  las dos cosas; "q vale la gallina" + "si firma q vale" → la 2ª ya no es copia.

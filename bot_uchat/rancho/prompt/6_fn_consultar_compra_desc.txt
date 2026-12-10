@@ -7,4 +7,4 @@ TRIGGERS (el cliente habla de algo que YA compró):
 - "ya pague", "yo pague el", "ya consigne", "ya hice el deposito", "compre un combo", "compre gallo hace", "hace tiempo compre", "hace X dias que compre"
 - "el seguimiento", "tracking", "estado de mi pedido", "donde esta mi gallo"
 
-⛔ NO INVOCAR si pregunta por combos o pollitos para COMPRAR ("tienen pollitos", "info de los combos", "cuanto valen los pollitos", "un pollito pa padre"): eso es enviar_combos.
+⛔ NO INVOCAR si pregunta por combos o pollitos para COMPRAR ("tienen pollitos", "info de los combos", "cuanto valen los pollitos", "un pollito pa padre"): eso es responder (combos agotados).

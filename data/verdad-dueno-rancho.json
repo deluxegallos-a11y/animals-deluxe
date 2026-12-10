@@ -1,6 +1,6 @@
 {
   "_fuente": "Verdad del dueño del Rancho de las Estrellas (Victor). Sale del prompt vigente del agente al 26-nov-2026 (respaldo en bot_uchat/rancho/respaldo_2026-11-26). Lo que no está confirmado va en pendientes: el bot NO lo inventa, escala a la encargada.",
-  "_actualizado": "2026-11-29",
+  "_actualizado": "2026-12-04",
   "ejemplares": [
     {
       "id": "creston",
@@ -37,78 +37,78 @@
   },
   "promo_parejas": "terminada (no ofrecer)",
   "combos_2_meses": {
-    "estado": "disponibles YA (salieron el 29 de noviembre)",
+    "estado": "agotados (se vendieron todos; el dueño desactivó la publicación el 4 de diciembre)",
     "nombre": "Combos navideños: ejemplares de 2 meses",
-    "vigencia": "YA SALIERON: se venden y se separan desde hoy; la campaña de combos navideños va hasta el 31 de diciembre. NUNCA digas que están agotados ni que salen después",
-    "edicion": "edición limitada: solo 50 machos y 50 hembras en total (salió poquito animal en este tiro)",
-    "precios": [
-      {
-        "combo": "1 macho",
-        "precio": 200000
-      },
-      {
-        "combo": "1 hembra",
-        "precio": 180000
-      },
-      {
-        "combo": "1 macho + 1 hembra",
-        "precio": 400000
-      },
-      {
-        "combo": "1 macho + 2 hembras",
-        "precio": 500000
-      },
-      {
-        "combo": "2 machos + 3 hembras",
-        "precio": 700000
-      },
-      {
-        "combo": "1 macho + 5 hembras",
-        "precio": 800000
-      },
-      {
-        "combo": "5 machos",
-        "precio": 900000
-      },
-      {
-        "combo": "5 machos + 5 hembras",
-        "precio": 1500000
-      },
-      {
-        "combo": "10 machos",
-        "precio": 1800000
-      }
-    ],
-    "plan_separe": "paga la mitad y la otra mitad máximo en un mes",
-    "envio_inmediato": "los despachos de combos salen a partir del 8 de diciembre (dato de la encargada, 30-nov); nunca digas envío inmediato ni contradigas una fecha que la encargada ya dio en el chat",
-    "escoger": "un mismo combo SÍ puede llevar VARIAS líneas (ej. el macho Mon Diez y las hembras Diamante Azul y Secreto); el cliente escoge las líneas que quiera de la lista; la pluma (color) no se deja escoger. NUNCA digas que el combo es de una sola línea",
-    "envio": "envíos nacionales a toda Colombia en bus (mismas tarifas de envío); el día que viaja se manda video antes de empacar",
-    "fuera_de_tabla": "combinación que no está en la tabla: ofrecer la más cercana de la tabla; si insiste → escalar_humano, sin inventar precio",
-    "lineas": [
-      "Hacienda Gissel",
-      "Ángel Martínez",
-      "Herradura",
-      "Diamante Azul",
-      "Mon Diez",
-      "Dennis Rodman",
-      "Secreto",
-      "Duhamel Colón",
-      "Tiger Woodz",
-      "Dólar",
-      "Padrino",
-      "Papi",
-      "Boyka",
-      "Caníbal",
-      "Esmeraldero",
-      "Caña Raza",
-      "Exclusivo",
-      "Kain",
-      "Chamo Venezolano",
-      "Miguel Ovalle",
-      "Goyito García"
-    ],
-    "se_separan": true,
-    "dar_precio": true
+    "disponibles": false,
+    "vigencia": "YA NO HAY COMBOS: salieron solo cien animalitos y se vendieron de una. No se venden, no se separan, no se dan precios de combos ni se mandan cuentas por combos. Si en este chat antes se dijo que había combos, eso cambió: ya se acabaron",
+    "que_ofrecer": "a quien pregunte por combos, pollitos, pollitos de 2 meses, plan separe o lo más barato: decirle con cariño que los combos se acabaron y ofrecerle la promo de diciembre en cuido (millón y medio, normalmente dos millones) o un ejemplar grande (crestón, listo para exhibición, padrón, gallina)",
+    "cuando_vuelven": "no hay fecha de nuevos combos: nunca inventes una; si pregunta, \"todavía no tengo fecha, mi león\"",
+    "ya_compraron": "quien YA pagó un combo sigue en la lista: los combos vendidos se despachan a partir del 8 de diciembre; si pregunta por su pedido → consultar_compra (nunca inventes fecha ni guía)",
+    "historico": {
+      "precios": [
+        {
+          "combo": "1 macho",
+          "precio": 200000
+        },
+        {
+          "combo": "1 hembra",
+          "precio": 180000
+        },
+        {
+          "combo": "1 macho + 1 hembra",
+          "precio": 400000
+        },
+        {
+          "combo": "1 macho + 2 hembras",
+          "precio": 500000
+        },
+        {
+          "combo": "2 machos + 3 hembras",
+          "precio": 700000
+        },
+        {
+          "combo": "1 macho + 5 hembras",
+          "precio": 800000
+        },
+        {
+          "combo": "5 machos",
+          "precio": 900000
+        },
+        {
+          "combo": "5 machos + 5 hembras",
+          "precio": 1500000
+        },
+        {
+          "combo": "10 machos",
+          "precio": 1800000
+        }
+      ],
+      "plan_separe": "paga la mitad y la otra mitad máximo en un mes",
+      "lineas": [
+        "Hacienda Gissel",
+        "Ángel Martínez",
+        "Herradura",
+        "Diamante Azul",
+        "Mon Diez",
+        "Dennis Rodman",
+        "Secreto",
+        "Duhamel Colón",
+        "Tiger Woodz",
+        "Dólar",
+        "Padrino",
+        "Papi",
+        "Boyka",
+        "Caníbal",
+        "Esmeraldero",
+        "Caña Raza",
+        "Exclusivo",
+        "Kain",
+        "Chamo Venezolano",
+        "Miguel Ovalle",
+        "Goyito García"
+      ],
+      "nota": "solo registro de la campaña; NO va al bot"
+    }
   },
   "proceso_compra": {
     "abono_minimo": 200000,
@@ -141,7 +141,7 @@
       "Ecuador": "50 dólares por cada ejemplar",
       "Perú": "150 dólares por cada ejemplar",
       "Venezuela": "70 dólares por cada ejemplar",
-      "Panamá": "no se cotiza por aquí: se comunica con nuestra sede en Panamá al 6889-5322",
+      "Panamá": "no se cotiza por aquí: TODO cliente de Panamá (+507 o dice Panamá) se manda a nuestra sede en Panamá, WhatsApp +507 6889-5322 (nunca a la encargada)",
       "otros_paises": "no confirmados → escalar_humano, sin dar cifra"
     }
   },
@@ -202,6 +202,6 @@
     "¿El crestón de 6 meses puede venderse como padrote joven? ¿Hay padrón 'mediano' más barato?",
     "Datos de Western Union (a nombre de quién) para que el bot no tenga que escalar"
   ],
-  "edades_que_manejamos": "solo combos de 2 meses (combos navideños, disponibles en diciembre) y ejemplares de 6 meses en adelante (no hay de 3, 4 o 5 meses)",
+  "edades_que_manejamos": "ejemplares de 6 meses en adelante (no hay de 3, 4 o 5 meses); los combos de 2 meses se agotaron",
   "facebook": "https://www.facebook.com/share/1FxjRgvd4K/"
 }

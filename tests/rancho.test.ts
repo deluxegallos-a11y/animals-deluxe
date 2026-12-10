@@ -25,23 +25,26 @@ test("precios en palabras para el audio", () => {
   assert.equal(enPalabras(200_000), "doscientos mil");
 });
 
-test("combos navideños: la tabla del flyer del dueño (29-nov), plan separe y pluma que no se escoge", () => {
-  assert.equal(v.combos_2_meses.dar_precio, true);
+test("combos AGOTADOS (dueño 4-dic): el bot no ve precios de combos y ofrece la promo en cuido o un grande", () => {
+  assert.equal(v.combos_2_meses.disponibles, false);
   const combos = cat.split("\n\n").find((b) => b.startsWith("COMBOS"))!;
-  for (const [c, p] of [["1 macho", "$200.000"], ["1 hembra", "$180.000"], ["1 macho + 1 hembra", "$400.000"],
-    ["1 macho + 2 hembras", "$500.000"], ["2 machos + 3 hembras", "$700.000"], ["1 macho + 5 hembras", "$800.000"],
-    ["5 machos", "$900.000"], ["5 machos + 5 hembras", "$1.500.000"], ["10 machos", "$1.800.000"]])
-    assert.ok(combos.includes(`• ${c}: `) && combos.includes(p), `${c} ${p}`);
-  assert.match(combos, /mitad y la otra mitad máximo en un mes/);
-  assert.match(combos, /pluma \(color\) no se deja escoger/);
-  assert.match(combos, /SÍ puede llevar VARIAS líneas/);
-  assert.match(combos, /50 machos y 50 hembras/);
-  assert.match(combos, /YA SALIERON/);
-  assert.match(combos, /a partir del 8 de diciembre/); // 30-nov: la encargada dijo despacho desde el 8; el bot la contradijo con "envío inmediato"
-  assert.doesNotMatch(combos.replace(/nunca digas envío inmediato/, ""), /envío inmediato/);
-  assert.doesNotMatch(combos.replace(/NUNCA digas que están agotados/, ""), /agotados/);
-  assert.equal(enPalabras(180_000), "ciento ochenta mil");
+  assert.match(combos, /AGOTADOS/);
+  assert.match(combos, /promo de diciembre en cuido/);
+  assert.match(combos, /no hay fecha de nuevos combos/);
+  assert.match(combos, /consultar_compra/); // quien ya pagó su combo
+  // ningún precio de combo ni plan separe llega al bot (si los ve, los cotiza)
+  for (const p of ["$180.000", "$400.000", "$500.000", "$700.000", "$800.000", "$900.000", "$1.800.000"])
+    assert.ok(!cat.includes(p), p);
+  assert.doesNotMatch(cat, /YA SALIERON|Plan separe:|Líneas de los combos|mitad y la otra mitad/);
+  assert.doesNotMatch(reglas, /YA SALIERON|1 macho \+ 2 hembras|mitad y la otra mitad/);
+  assert.match(reglas, /17\. COMBOS AGOTADOS/);
   assert.equal(enPalabras(1_800_000), "un millón ochocientos");
+});
+
+test("no repetir (dueño 4-dic): cuentas sin repetir precio y proceso, gracias sin bucle", () => {
+  assert.match(reglas, /22\. NO REPITAS/);
+  assert.match(reglas, /si el precio y el abono ya estan en el chat, NO los vuelvas a decir/);
+  assert.match(reglas, /Amen mi leon, bendiciones/);
 });
 
 test("envío internacional: solo las cifras del dueño (Angel Portugal: inventó '500 a 700 dólares' a Perú)", () => {
@@ -78,14 +81,90 @@ test("reporte: el Rancho sale con su nombre y su juez no castiga el abono para v
 });
 
 test("errores 1-dic: línea fuera de lista, Telegram no mandado, cierre prohibido, gallo grande", () => {
-  assert.match(reglas, /Esa linea no la tengo en los combos/);
+  assert.match(reglas, /Esa linea no la manejo/);
   assert.match(reglas, /pureza/);
-  // Tito Díaz es línea de ejemplares grandes, pero NO de combos
   const cat = catalogoCod();
-  const combos = cat.slice(cat.indexOf("Líneas de los combos"), cat.indexOf("CÓMO SE COMPRA"));
-  assert.doesNotMatch(combos, /Tito/i);
   assert.match(cat.slice(cat.indexOf("LÍNEAS QUE MANEJAMOS")), /Tito Diaz/);
   assert.match(reglas, /SOLO si el enlace t\.me ya esta en este chat/);
   assert.match(reglas, /nunca termines con "¿Te ayudo con algo mas\?"/);
   assert.match(reglas, /NO pollitos de 2 meses/);
+});
+
+test("Panamá: TODOS reciben el número de la sede, nunca la encargada (José Luis +507, 3-dic)", () => {
+  assert.match(cat, /Panamá: .*\+507 6889-5322.*nunca a la encargada/);
+  assert.match(reglas, /20\. PANAMA/);
+  assert.match(reglas, /\+507 6889-5322/);
+  assert.match(reglas, /nunca escalar_humano ni enviar_cuentas/);
+  assert.doesNotMatch(reglas, /CLIENTE DE OTRO PAIS \(Peru, Ecuador, Venezuela, Panama/);
+});
+
+test("mensaje del anuncio + 'Hola' = una sola consulta (6 dobles el 2-dic)", () => {
+  assert.match(reglas, /21\. SALUDO DESPUES DEL MENSAJE DEL ANUNCIO/);
+});
+
+/* ── Respuesta doble (8-dic-2026): el cliente escribe mientras el bot responde ── */
+import { decidirSinJuez, promptJuez, decidirEnvio, type MsgChat } from "@/lib/rancho/reintento";
+const C = (ts: number, content: string, msg_type = "text"): MsgChat => ({ ts, type: "in", msg_type, content });
+const B = (ts: number, content: string, msg_type = "text"): MsgChat => ({ ts, type: "out", msg_type, content, agent_id: 0 });
+
+test("doble: mensaje que llegó mientras respondía va al juez marcado [NUEVO] (caso Uriel)", () => {
+  const d = decidirSinJuez([
+    C(1000, "¡Hola! Quiero más información sobre la promo de los ejemplares en etapa de cuido"),
+    C(1013, "A q precio"),
+    B(1016, "Mi león, en diciembre tengo ejemplares en cuido a millón y medio, normalmente valen dos. ¿Te cuento cómo apartás uno?"),
+  ]);
+  assert.ok(d.paraJuez);
+  assert.deepEqual(d.paraJuez!.nuevos, ["¡Hola! Quiero más información sobre la promo de los ejemplares en etapa de cuido", "A q precio"]);
+  assert.match(promptJuez(d.paraJuez!), /\[NUEVO\] A q precio/);
+});
+
+test("doble: si el cliente escribió DESPUÉS de la última respuesta, se responde sin juez", () => {
+  const d = decidirSinJuez([C(1000, "precio?"), B(1012, "millón y medio"), C(1040, "y a cali?")]);
+  assert.equal(d.responder, "si");
+  assert.equal(d.paraJuez, undefined);
+});
+
+test("doble: audio o foto mientras respondía → se responde (el juez no oye audios) — caso Pedro", () => {
+  const d = decidirSinJuez([B(900, "¿Querés el enlace del Facebook?"), C(1000, "Si"), C(1013, "", "audio"), B(1019, "De una mi león, te paso el Facebook")]);
+  assert.equal(d.responder, "si");
+  assert.equal(d.paraJuez, undefined);
+});
+
+test("doble: candado pegado sin nada pendiente → no vuelve a responder", () => {
+  const d = decidirSinJuez([C(1000, "gracias"), B(1100, "Amén mi león, bendiciones.")]);
+  assert.equal(d.responder, "no");
+});
+
+test("doble: plantillas de aviso a la encargada y reacciones no cuentan como respuesta ni como mensaje", () => {
+  const d = decidirSinJuez([C(1000, "ya pagué"), B(1010, "notif_escalamiento", "wa_template"), { ts: 1011, type: "in", msg_type: "react", content: "👍" }]);
+  assert.equal(d.responder, "si");
+  assert.match(d.motivo, /no ha respondido/);
+});
+
+/* ── Doble por carrera (9-dic-2026): el cliente escribe en el mismo segundo en que el bot responde ── */
+const bot = (ts: number, content: string, extra: Partial<MsgChat> = {}): MsgChat => ({ ts, type: "out", msg_type: "text", content, ...extra });
+const cli = (ts: number, content: string, msg_type = "text"): MsgChat => ({ ts, type: "in", msg_type, content });
+const ENVIO = "Así es mi león, el envío va aparte. Ciudades principales son cincuenta a ochenta mil, con trasbordo puede ser hasta ciento cincuenta. ¿En qué ciudad estás?";
+
+test("doble antes de enviar: casi el mismo texto 14 s después no sale (caso pangue.ortiz)", () => {
+  const chat = [cli(1000, "Ese precio es sin envío ?!"), bot(1014, ENVIO), cli(1014, "Y se puede hacer envío para alban cundinamarca??")];
+  const d = decidirEnvio("Así es mi león, el envío va aparte. Ciudades principales son cincuenta a ochenta mil, con trasbordo hasta ciento cincuenta. ¿En qué ciudad estás?", chat, 1028);
+  assert.equal(d.enviar, "no");
+});
+
+test("doble antes de enviar: una respuesta distinta sí sale", () => {
+  const chat = [bot(1014, ENVIO), cli(1014, "Y para Albán?")];
+  assert.equal(decidirEnvio("Mi león, para Albán puede salirte entre cien y ciento cincuenta mil el envío, depende del trasbordo.", chat, 1028).enviar, "si");
+});
+
+test("doble antes de enviar: lo mismo hace más de 60 s sí sale; textos cortos y mensajes del asesor no cuentan", () => {
+  assert.equal(decidirEnvio(ENVIO, [bot(900, ENVIO)], 1000).enviar, "si");
+  assert.equal(decidirEnvio("Amén mi león, bendiciones.", [bot(990, "Amén mi león, bendiciones.")], 1000).enviar, "si");
+  assert.equal(decidirEnvio(ENVIO, [bot(990, ENVIO, { agent_id: 7 })], 1000).enviar, "si");
+});
+
+test("doble antes de enviar: si el cliente volvió a preguntar después, la respuesta sale aunque se parezca (9-dic)", () => {
+  const PRECIO = "Mi león, el crestón vale un millón, envío a Pasto te sale entre cien y ciento cincuenta mil. ¿Te paso las cuentas?";
+  const chat = [bot(1000, PRECIO), cli(1037, "si firma q vale")];
+  assert.equal(decidirEnvio("Mi león, el crestón vale un millón, envío aparte a Pasto entre cien y ciento cincuenta mil. ¿Te paso las cuentas?", chat, 1050).enviar, "si");
 });
